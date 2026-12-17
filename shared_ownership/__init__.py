@@ -1,0 +1,1 @@
+"""Shared ownership class assistant."""

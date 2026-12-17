@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "corpus_version": "draft-2026-12-17-v1",
+  "language": "en",
+  "jurisdiction": "US general educational; no state-specific legal conclusions",
+  "review_status": "draft_pending_user_approval",
+  "rights": "Original educational cards; linked external sources are not redistributed. CFPB public domain policy: https://www.consumerfinance.gov/privacy/website-privacy-policy/. No license for repository selected by user.",
+  "sources": [
+    {
+      "source_id": "CFPB-LOAN",
+      "title": "Loan estimate explainer",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/",
+      "rights": "CFPB-created text identified as public domain in agency notice; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "CFPB-EQUITY",
+      "title": "What is a home equity loan?",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/",
+      "rights": "CFPB-created text; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "CFPB-PAY",
+      "title": "How does paying down a mortgage work?",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/",
+      "rights": "CFPB-created text; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "CFPB-MONTH",
+      "title": "On a mortgage, what's the difference between my principal and interest payment and my total monthly payment?",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/",
+      "rights": "CFPB-created text; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "CFPB-BUDGET",
+      "title": "How can I figure out if I can afford to buy a home and take out a mortgage?",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-figure-out-if-i-can-afford-to-buy-a-home-and-take-out-a-mortgage-en-118/",
+      "rights": "CFPB-created text; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "CFPB-READY",
+      "title": "Ready to buy a home?",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/consumer-tools/mortgages/ready-to-buy-a-home/",
+      "rights": "CFPB-created text; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "CFPB-PAYOFF",
+      "title": "What is a payoff amount and is it the same as my current balance?",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/",
+      "rights": "CFPB-created text; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "FTC-COSIGN",
+      "title": "Cosigning a Loan FAQs",
+      "publisher": "Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/cosigning-loan-faqs",
+      "rights": "Link and paraphrase only; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "WEX-TIC",
+      "title": "Tenancy in common",
+      "publisher": "Cornell Legal Information Institute, Wex",
+      "url": "https://www.law.cornell.edu/wex/tenancy_in_common",
+      "rights": "Link and original paraphrase only; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "WEX-JOINT",
+      "title": "Joint ownership",
+      "publisher": "Cornell Legal Information Institute, Wex",
+      "url": "https://www.law.cornell.edu/wex/joint_ownership",
+      "rights": "Link and original paraphrase only; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "WEX-PARTITION",
+      "title": "Partition",
+      "publisher": "Cornell Legal Information Institute, Wex",
+      "url": "https://www.law.cornell.edu/wex/partition",
+      "rights": "Link and original paraphrase only; no source copied.",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "source_id": "FM-SELL",
+      "title": "Understanding the costs of selling your home",
+      "publisher": "Freddie Mac, My Home",
+      "url": "https://myhome.freddiemac.com/selling/costs-of-selling",
+      "rights": "Link and original paraphrase only; no source copied.",
+      "verified_on": "2026-12-17"
+    }
+  ],
+  "documents": [
+    {
+      "source_id": "KB-ACQ-01",
+      "term_keys": [
+        "ACQ-01"
+      ],
+      "title": "Capital contribution",
+      "lifecycle": "acquisition",
+      "format": "md",
+      "language": "en",
+      "local_path": "acquisition/capital_contribution.md",
+      "reference_ids": [
+        "CFPB-LOAN",
+        "CFPB-READY"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-ACQ-02",
+      "term_keys": [
+        "ACQ-02"
+      ],
+      "title": "Financing responsibility",
+      "lifecycle": "acquisition",
+      "format": "md",
+      "language": "en",
+      "local_path": "acquisition/financing_responsibility.md",
+      "reference_ids": [
+        "CFPB-PAY",
+        "CFPB-MONTH",
+        "FTC-COSIGN"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-ACQ-03",
+      "term_keys": [
+        "ACQ-03"
+      ],
+      "title": "Equity interest",
+      "lifecycle": "acquisition",
+      "format": "md",
+      "language": "en",
+      "local_path": "acquisition/equity_interest.md",
+      "reference_ids": [
+        "CFPB-EQUITY",
+        "WEX-TIC",
+        "WEX-JOINT"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-TEN-01",
+      "term_keys": [
+        "TEN-01"
+      ],
+      "title": "Occupancy rights",
+      "lifecycle": "tenure",
+      "format": "md",
+      "language": "en",
+      "local_path": "tenure/occupancy_rights.md",
+      "reference_ids": [
+        "WEX-TIC",
+        "WEX-JOINT"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-TEN-02",
+      "term_keys": [
+        "TEN-02"
+      ],
+      "title": "Property carrying cost allocation",
+      "lifecycle": "tenure",
+      "format": "md",
+      "language": "en",
+      "local_path": "tenure/property_carrying_costs.md",
+      "reference_ids": [
+        "CFPB-BUDGET",
+        "CFPB-READY",
+        "CFPB-MONTH"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-TEN-03",
+      "term_keys": [
+        "TEN-03"
+      ],
+      "title": "Maintenance cost allocation",
+      "lifecycle": "tenure",
+      "format": "md",
+      "language": "en",
+      "local_path": "tenure/maintenance_costs.md",
+      "reference_ids": [
+        "CFPB-BUDGET",
+        "CFPB-READY"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-TEN-04",
+      "term_keys": [
+        "TEN-04"
+      ],
+      "title": "Improvement approval rights",
+      "lifecycle": "tenure",
+      "format": "md",
+      "language": "en",
+      "local_path": "tenure/improvement_approval.md",
+      "reference_ids": [
+        "CFPB-READY",
+        "WEX-JOINT"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-TEN-05",
+      "term_keys": [
+        "TEN-05"
+      ],
+      "title": "Usage cost allocation",
+      "lifecycle": "tenure",
+      "format": "md",
+      "language": "en",
+      "local_path": "tenure/usage_costs.md",
+      "reference_ids": [
+        "CFPB-BUDGET"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-DIS-01",
+      "term_keys": [
+        "DIS-01"
+      ],
+      "title": "Transfer rights",
+      "lifecycle": "disposition",
+      "format": "md",
+      "language": "en",
+      "local_path": "disposition/transfer_rights.md",
+      "reference_ids": [
+        "WEX-TIC",
+        "WEX-JOINT"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-DIS-02",
+      "term_keys": [
+        "DIS-02"
+      ],
+      "title": "Exit mechanism",
+      "lifecycle": "disposition",
+      "format": "md",
+      "language": "en",
+      "local_path": "disposition/exit_mechanism.md",
+      "reference_ids": [
+        "WEX-PARTITION",
+        "CFPB-PAYOFF"
+      ],
+      "review_status": "pending_approval"
+    },
+    {
+      "source_id": "KB-DIS-03",
+      "term_keys": [
+        "DIS-03"
+      ],
+      "title": "Net proceeds allocation",
+      "lifecycle": "disposition",
+      "format": "md",
+      "language": "en",
+      "local_path": "disposition/net_proceeds.md",
+      "reference_ids": [
+        "CFPB-PAYOFF",
+        "FM-SELL"
+      ],
+      "review_status": "pending_approval"
+    }
+  ]
+}

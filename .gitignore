@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+.env.*
+!.env.example
+/runtime/
+/.uv-cache/
+/.uv-python/
+# Keep additional unreviewed files out of the tracked sample corpus.
+/data/sample_corpus/
