@@ -5,17 +5,17 @@ import re
 from .sheets import CATALOG, CONTEXT, display
 
 WORDS = {
-    "ACQ-01": "capital|contributions?|down payment",
+    "ACQ-01": "capital|contributions?|contribute(?:d|s)?|down payment",
     "ACQ-02": "financing|mortgage|principal and interest",
-    "ACQ-03": "equity|ownership percentage|ownership split",
-    "TEN-01": "occupancy|occupy|live there",
+    "ACQ-03": "equity|ownership percentage|ownership split|ownership share",
+    "TEN-01": "occupancy|occupy|lives? (?:there|here|in the (?:home|house))",
     "TEN-02": "carrying|property taxes|hoa|insurance",
     "TEN-03": "maintenance|repairs?|landscaping",
-    "TEN-04": "improvements?|approval|renovations?",
+    "TEN-04": "improvements?|approval|renovations?|remodels?",
     "TEN-05": "usage|utilities|electricity|internet",
     "DIS-01": "transfer|transfers",
     "DIS-02": "exit|buyout",
-    "DIS-03": "proceeds",
+    "DIS-03": "proceeds|sale profits?",
 }
 
 

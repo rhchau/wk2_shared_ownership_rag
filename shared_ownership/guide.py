@@ -3,7 +3,7 @@
 import re
 from decimal import Decimal, localcontext
 
-from . import lookup
+from . import calculator, lookup
 from .sheets import CATALOG, CONTEXT, INPUTS, Term, assumption_preview, display, rows, validate_term
 
 FIELDS = [*CATALOG, *INPUTS]
@@ -63,6 +63,33 @@ def local_answer(question, sheet, active, other=None, editing=False):
     text = question.lower().strip().rstrip("?.!")
     if re.search(r"\b(missing|unresolved|unanswered|incomplete|left to do|pending)\b", text):
         return summary(sheet, other, missing=True)
+    term_question = re.search(r"\b(splits?|allocations?|percent(?:age)?s?|shares?|explain|means?|define)\b|%", text)
+    if not editing and not term_question:
+        monthly = r"\bmonthly\b|\bper month\b"
+        categories = [k for k, term in calculator.EXPENSES.items()
+                      if re.search(rf"\b({lookup.WORDS[term]})\b", text)]
+        if len(categories) > 1 and re.search(monthly, text):
+            return "Ask about one monthly category or ask for the monthly total."
+        for result_key, pattern in [
+            *((k, monthly) for k in categories),
+            ("annual", r"annual (costs|total|obligations)|per year"),
+            ("monthly", r"monthly (costs|total|obligations)|per month"),
+            ("sale", r"net (sale )?proceeds|sale outcome|sale deficit"),
+            ("funding", r"funding (check|gap)|fully funded"),
+        ]:
+            if re.search(pattern, text):
+                if result_key == "annual" and categories:
+                    return "Ask for that category per month. The annual total covers all allocated categories."
+                lines = []
+                for record in (sheet, other):
+                    if record:
+                        r = calculator.calculate(record)[result_key]
+                        lines.append(f"{record.name} · {record.sheet_id[:8]} r{record.revision} · {r.label} (USD)\n"
+                                     f"{r.status} · Total {calculator.money(r.total)} · A {calculator.money(r.a)}"
+                                     f" · B {calculator.money(r.b)}\n{r.formula or ''}")
+                if other:
+                    lines.append("Each figure uses its own saved inputs. Check the comparison basis before using differences.")
+                return "\n\n".join(lines)
     try:
         key = lookup.resolve(question)
     except ValueError:

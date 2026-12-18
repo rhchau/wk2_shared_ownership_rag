@@ -2,14 +2,16 @@
 
 import streamlit as st
 
-from . import chat, extraction, guide, lookup, store
+from . import calculator, chat, export, extraction, guide, lookup, store
+from .examples import CEDAR, MAPLE, examples
 from .guide import field_name
 from .sheets import (CATALOG, CONTEXT, INPUTS, Assumption, Sheet, Term, cost_summary,
                      display, loan_details, rows)
 
 
 def label(sheet):
-    return f"{sheet.name} · r{sheet.revision} · {sheet.sheet_id[:8]}"
+    prefix = "Example · " if sheet.sheet_id in (CEDAR, MAPLE) else ""
+    return f"{prefix}{sheet.name} · r{sheet.revision} · {sheet.sheet_id[:8]}"
 
 
 def activate(sheet, page):
@@ -163,14 +165,33 @@ def review(records):
     selected = st.selectbox("Saved revision", list(ids), format_func=lambda k: label(ids[k]), key="open_id")
     sheet = ids[selected]
     st.text(f"A · {sheet.participants['A']}     B · {sheet.participants['B']}     USD · Primary residence")
+    markdown, record = export.downloads(sheet)
+    stem = f"draft-{sheet.sheet_id}-r{sheet.revision}"
+    with st.container(horizontal=True):
+        st.download_button("Download Markdown", markdown, stem + ".md", "text/markdown", on_click="ignore")
+        st.download_button("Download JSON", record, stem + ".json", "application/json", on_click="ignore")
     st.caption("Educational draft · Opening or cloning replaces the working copy in Structure & Create.")
-    if st.button("Open for editing"):
+    if sheet.sheet_id in (CEDAR, MAPLE):
+        st.info("Read-only example. Ask “What does equity mean?” or “Who pays for utilities?” "
+                "Clone to edit and save your own copy.")
+    elif st.button("Open for editing"):
         activate(store.load(*selected), "Structure & Create")
     if st.button("Clone as new draft"):
         activate(sheet.clone(sheet.name + " copy"), "Structure & Create")
     key = st.selectbox("Inspect a field", [*CATALOG, *CONTEXT], format_func=field_name)
     st.text(lookup.fact(sheet, key))
-    demo_summary(sheet)
+    st.subheader("Financial illustrations")
+    st.caption("USD · Recurring categories are monthly. A rounds half-up to cents and B receives the balance.")
+    results = calculator.calculate(sheet)
+    st.dataframe([{"Measure": r.label, "Total": calculator.money(r.total),
+                   "A": calculator.money(r.a), "B": calculator.money(r.b), "Status": r.status}
+                  for r in results.values()], hide_index=True)
+    with st.expander("Inputs and formulas"):
+        for r in results.values():
+            st.text(f"{r.label} · {r.formula or r.status}")
+        demo_summary(sheet)
+    st.caption(calculator.LIMITS)
+    st.subheader("Terms and inputs")
     st.dataframe(list(rows(sheet)), hide_index=True)
     return sheet, key, None
 
@@ -187,6 +208,11 @@ def compare(records):
     st.caption("Compared by A/B role. Unresolved means at least one side has no confirmed value.")
     key = st.selectbox("Compare a field", [*CATALOG, *CONTEXT], format_func=field_name)
     st.dataframe(list(rows(left, right)), hide_index=True)
+    st.subheader("Financial comparison")
+    st.caption("USD · Recurring categories are monthly. Changes are right minus left by owner. "
+               "A dash means unavailable, unallocated or incomparable. Check the Basis column.")
+    st.dataframe(list(calculator.comparison(left, right)), hide_index=True)
+    st.caption(calculator.LIMITS)
     return left, key, right
 
 
@@ -260,9 +286,9 @@ def conversation(page, show_reply, sheet, key, other):
         else:
             st.caption("Enter USD here or in the form, for example $600,000 or 600K.")
     elif other:
-        st.write("Ask “What’s different?” or name a field such as “Compare equity”.")
+        st.write("Ask “What’s different?”, “Compare equity” or “Compare monthly costs”.")
     else:
-        st.write("Ask about one saved field, for example “What is our equity split?”")
+        st.write("Ask “What is our equity split?”, “Monthly costs”, “Annual costs” or “Net sale proceeds”.")
 
     with st.container(horizontal=True):
         explain = key in CATALOG and st.button("Explain this term")
@@ -436,10 +462,9 @@ def render(page, show_reply):
             if page == "Structure & Create":
                 context = editor()
             else:
-                records = store.saved()
-                if not records:
-                    st.info("Save a draft in Structure & Create to get started.")
-                elif page == "Review & Analyze":
+                records = store.saved() + examples()
+                st.caption("Explore the Cedar and Maple examples or select your own saved revisions.")
+                if page == "Review & Analyze":
                     context = review(records)
                 else:
                     context = compare(records)

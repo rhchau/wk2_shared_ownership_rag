@@ -255,5 +255,51 @@ stem. Judge retries reuse the original answers. Raw model groupings require
 review for atomicity. The checked baseline has a separate file with the
 same name under `evals/reviews/`. A new run never inherits that review.
 
-The latest cumulative [implementation prompt](docs/IMPLEMENTATION_SPEC_M4.4.md)
-records the milestone and the procedure for future specification snapshots.
+## Milestone 5 · Review, compare and download
+
+After setup, run `uv run --locked streamlit run app.py`. The saved-draft
+calculations, comparisons and exports work locally. For an offline walkthrough,
+disable AI interpretation and use the forms or explicit amounts and splits.
+
+1. In **Structure & Create**, confirm contributions of $120,000 and $30,000,
+   a $600,000 purchase, a $700,000 sale, a $450,000 payoff and 60/40 for
+   DIS-03. Select **Save revision**.
+2. In **Review & Analyze**, check the $450,000 initial loan. Ask “Net sale
+   proceeds?” and expand **Inputs and formulas**. Subtract $14,000 and the
+   payoff from the sale price to get $236,000, split $141,600 and $94,400.
+3. Download Markdown and JSON. Check the ID and revision in both. The JSON
+   contains the saved record under `sheet` and calculations under
+   `illustrations_usd`. Both downloads include notes and unconfirmed entries.
+4. Choose **Clone as new draft**, change DIS-03 to 50/50, confirm and save.
+   In **Compare**, put the original on the left. Each owner receives $118,000
+   on the right. The changes are −$23,600 for A and +$23,600 for B.
+
+Contributions and the initial loan fund the purchase price. Acquisition costs
+stay separate. Confirm ACQ-02, TEN-02, TEN-03 and TEN-05 for complete monthly
+and annual totals. Partial subtotals count only allocated categories. A rounds
+half-up to cents and B receives the remaining cents. Annual totals use 12
+identical months. Deficits have no assumed split. Check the Basis column when
+inputs differ or an owner difference is unavailable.
+
+[Class write-up and timed demo](docs/CLASS_SUBMISSION.md) ·
+[Cumulative specification](docs/IMPLEMENTATION_SPEC_M5.1.md)
+
+## Milestone 5.1 · Explore two completed examples
+
+Open **Review & Analyze** and select **Example · Cedar** or **Example · Maple**.
+Each has 11 confirmed terms with plain-language notes and ten assumptions.
+Cedar splits everything equally. Maple gives Alex 70% equity but only 60%
+of positive sale proceeds. Blair lives there full time and pays 80% of utilities.
+The purchase, sale and cost assumptions match so you can compare the splits.
+
+Ask “What does equity mean?”, “Who pays for utilities?” or “Explain net sale
+proceeds” for local answers. Ask “Net sale proceeds?” for the dollar calculation.
+For cited background select a field and click **Explain this term** (requires
+the index and OpenRouter). In **Compare**, select both and ask “Compare equity”.
+
+Choose **Clone as new draft** to customize an example. Review its notes when
+changing the terms. **Save revision** writes a new JSON snapshot under
+`runtime/sheets/` on the machine running Streamlit. Reopen it from **Review &
+Analyze** after restarting. The examples are built in and never written to this
+folder. Unapplied form inputs, chat previews and unsaved edits can disappear
+when the session ends. Download JSON for a separate copy.

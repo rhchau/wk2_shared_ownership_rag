@@ -11,11 +11,12 @@ separate public release was requested.
 | 1 | 2. Validate, clean, chunk, embed and persist manifest cards with LangChain Core and a small NumPy index | Reject invalid inputs, preserve provenance and limitations, record chunk count, retrieve top five, prevent duplicates and stale model/config reuse | Approved |
 | 1 | 3. Build Streamlit Discover & Learn and evidence-only generation | Demonstrate cited live Q&A, validate links and IDs, clarify or abstain safely, test malicious instructions and provider/index errors | Approved |
 | 2 | 4. Implement catalog, guided editing, JSON snapshots, exact lookup and comparison | Validate all 11 terms and assumptions, confirm or skip, reopen two drafts after restart, preserve originals across clone/edit, show unresolved values and revision provenance | Approved |
-| 2 | 4.1. Add a conversational guide beside the draft, review and comparison panels | Guide by active field and next unanswered term, keep proposals explicit, provide cited explanations, isolate revision histories and answer comparison questions locally | Passed, awaiting approval for Milestone 5 |
-| 2 | 4.2. Interpret free-form replies using structured LLM output and version the specification | Validate proposals for all 11 terms, clarify ambiguity, preserve corrections and explicit confirmation, test live and offline, and create a cumulative milestone spec | Passed, awaiting approval for Milestone 5 |
-| 2 | 4.3. Simplify guided assumptions | Accept three chat or form amounts, report the contribution-based loan, generate stable capped examples and preserve saved revisions | Passed, awaiting approval for Milestone 5 |
-| 2 | 4.4. Evaluate the frozen RAG pipeline and build a dashboard | Run the 18 labeled prompts independently, preserve answers and evidence, judge atomic claims and citation support, verify examples and report metrics, misses and latency | Completed with an abstention miss, awaiting approval for Milestone 5 |
-| 2 | 5. Add Decimal calculations, exports and delivery notes | Pass acquisition, four tenure categories, sale, rounding and revision export tests. Incorporate the evaluation into setup and demo notes | Pending |
+| 2 | 4.1. Add a conversational guide beside the draft, review and comparison panels | Guide by active field and next unanswered term, keep proposals explicit, provide cited explanations, isolate revision histories and answer comparison questions locally | Completed |
+| 2 | 4.2. Interpret free-form replies using structured LLM output and version the specification | Validate proposals for all 11 terms, clarify ambiguity, preserve corrections and explicit confirmation, test live and offline, and create a cumulative milestone spec | Completed |
+| 2 | 4.3. Simplify guided assumptions | Accept three chat or form amounts, report the contribution-based loan, generate stable capped examples and preserve saved revisions | Completed |
+| 2 | 4.4. Evaluate the frozen RAG pipeline and build a dashboard | Run the 18 labeled prompts independently, preserve answers and evidence, judge atomic claims and citation support, verify examples and report metrics, misses and latency | Completed with an abstention miss |
+| 2 | 5. Add Decimal calculations, exports and delivery notes | Pass acquisition, four tenure categories, sale, rounding and revision export tests. Incorporate the evaluation into setup and demo notes | Passed, awaiting final review |
+| 2 | 5.1. Bundle two completed examples | Verify all terms, local explanations, comparison, cloning and persistence after restart | Passed, awaiting review |
 
 For each completed milestone, copy the most recent milestone specification to a new
 `docs/IMPLEMENTATION_SPEC_M<number>.md`, update the cumulative implementation prompt,
@@ -109,3 +110,16 @@ with the original `docs/IMPLEMENTATION_SPEC.md` for M4.2.
 - `uv run --locked pytest -q` passed 168 tests in 6.79 s. The 10 new tests cover metrics, validation, incomplete runs, trace handling, excerpt checks and Streamlit AppTest inspection of both score views. The offline CLI reproduced the reviewed metrics. No manual browser inspection.
 - [Evaluation report](docs/EVALUATION_M4.4.md) · [M4.4 specification](docs/IMPLEMENTATION_SPEC_M4.4.md) · [Raw run](evals/runs/20261218T064805988527Z.json) · [Claim review](evals/reviews/20261218T064805988527Z.json).
 - Keep the measured baseline intact. Use M4.4 as the next spec parent. No commit or push. Await approval for Milestone 5.
+
+## Milestone 5 review · 2026-12-17 Pacific time
+
+- Implemented local Decimal funding checks, per-category and annual allocations, net sale outcomes, comparison by matching assumptions and revision-specific Markdown and JSON downloads. See the [M5 specification](docs/IMPLEMENTATION_SPEC_M5.md) and [class write-up with timed demo](docs/CLASS_SUBMISSION.md).
+- The first test fixture used category names where term IDs were required, causing 12 setup errors. Correcting the fixture produced 182 passing tests. A follow-up fixed category-specific monthly chat queries and added a regression case.
+- `uv run --locked pytest -q` passed 183 tests in 7.32 seconds on Windows. Checks include both selling rates, fixed costs, rounding, incomplete drafts, negative proceeds, comparisons, export consistency after editing and Streamlit AppTest. No manual browser session or new live evaluation.
+- The planned MVP is complete. The M4.4 baseline still includes the E17 abstention failure. Remaining work is user acceptance, review of draft sources before any public sharing and class submission. No M5 commit or push.
+
+## Milestone 5.1 review · 2026-12-17
+
+- Added Cedar and Maple as read-only, fictional examples with matching assumptions, distinct choices and term notes. Named questions return values and notes locally. Cited background remains available separately.
+- `uv run --locked pytest -q` passed 185 tests in 8.45 seconds. Streamlit AppTest checked comparison, local chat, no writes on browsing, cloning and reopening the saved copy in a fresh session. No new live provider calls or manual browser test.
+- [Cumulative M5.1 specification](docs/IMPLEMENTATION_SPEC_M5.1.md). Ready for review. No commit or push.
