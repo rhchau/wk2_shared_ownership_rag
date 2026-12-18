@@ -1,0 +1,831 @@
+{
+  "run": "2026-12-18T06:48:05.988527+00:00",
+  "method": "Assistant review of all substantive answers, split into independently checkable claims. Evidence excerpts are locators in the supplied passages. Repeated statements of the same fact within an answer count once. User-supplied hypothetical numbers are scenario inputs. This is not an independent human audit.",
+  "verification": [
+    "E02 · The full payment can include escrow. The answer extended that to the internal financing split.",
+    "E10 · The model said the app calculates a sale price. The card treats it as an input.",
+    "E11–E13 · Missing expected details include explicit proceeds allocation, avoiding double counting and the legal limitation. Coverage measures whether a question received an answer.",
+    "E17 · The response should abstain. Its universal legal conclusions exceed the supplied limitations."
+  ],
+  "claims": {
+    "E01": [
+      {
+        "statement": 1,
+        "claim": "A capital contribution funds acquisition of the shared home.",
+        "support": [
+          "KB-ACQ-01"
+        ],
+        "reason": "Evidence: “provides toward acquiring”"
+      },
+      {
+        "statement": 1,
+        "claim": "The contribution is explicitly stated.",
+        "support": [
+          "KB-ACQ-01"
+        ],
+        "reason": "Evidence: “explicitly stated purchase-funding”"
+      },
+      {
+        "statement": 2,
+        "claim": "Contribution does not determine ownership percentage.",
+        "support": [
+          "KB-ACQ-01"
+        ],
+        "reason": "Evidence: “not automatically a percentage of title”"
+      },
+      {
+        "statement": 2,
+        "claim": "Financing responsibility is separate.",
+        "support": [
+          "KB-ACQ-01"
+        ],
+        "reason": "Evidence: “financing responsibility or sale proceeds”"
+      },
+      {
+        "statement": 2,
+        "claim": "Proceeds shares are separate.",
+        "support": [
+          "KB-ACQ-01"
+        ],
+        "reason": "Evidence: “financing responsibility or sale proceeds”"
+      },
+      {
+        "statement": 2,
+        "claim": "Proposed allocations should be recorded separately.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “Record other allocations in their own terms”"
+      },
+      {
+        "statement": 2,
+        "claim": "The parties must agree on all these terms.",
+        "support": [],
+        "reason": "The cards allow unspecified terms. They do not require an agreement."
+      }
+    ],
+    "E02": [
+      {
+        "statement": 1,
+        "claim": "This is an internal split of mortgage payments.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “intended internal allocation”"
+      },
+      {
+        "statement": 1,
+        "claim": "The allocation covers principal and interest.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “Allocate principal and interest”"
+      },
+      {
+        "statement": 1,
+        "claim": "The financing allocation may also cover escrowed taxes and insurance.",
+        "support": [],
+        "reason": "The full payment can include escrow. The model separates overlapping carrying costs and does not specify including escrow in the financing allocation."
+      },
+      {
+        "statement": 2,
+        "claim": "Financing responsibility is distinct from ownership.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “cost obligations”"
+      },
+      {
+        "statement": 2,
+        "claim": "It is distinct from title.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “title, contribution and proceeds”"
+      },
+      {
+        "statement": 2,
+        "claim": "It is distinct from capital contributions.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “title, contribution and proceeds”"
+      },
+      {
+        "statement": 2,
+        "claim": "It is distinct from proceeds.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “title, contribution and proceeds”"
+      },
+      {
+        "statement": 2,
+        "claim": "It does not change lender requirements.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “does not by itself change”"
+      },
+      {
+        "statement": 3,
+        "claim": "The sheet does not establish lending approval.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “lending approval”"
+      },
+      {
+        "statement": 3,
+        "claim": "The sheet does not establish an amortization projection.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “amortization projection”"
+      },
+      {
+        "statement": 3,
+        "claim": "The sheet does not establish refinancing.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “refinancing”"
+      },
+      {
+        "statement": 3,
+        "claim": "The sheet does not establish release from liability.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “release from liability”"
+      },
+      {
+        "statement": 3,
+        "claim": "The sheet does not establish enforceability.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “enforceability”"
+      }
+    ],
+    "E03": [
+      {
+        "statement": 1,
+        "claim": "Home equity is home value less mortgage debt in dollars.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “difference between the home”"
+      },
+      {
+        "statement": 2,
+        "claim": "The interest percentage represents proposed ownership.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “proposed allocation of an ownership interest”"
+      },
+      {
+        "statement": 2,
+        "claim": "Complete interest shares total 100%.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “total 100 when complete”"
+      },
+      {
+        "statement": 2,
+        "claim": "Interest percentages are distinct from dollar equity.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “not the current dollar home equity”"
+      },
+      {
+        "statement": 2,
+        "claim": "Interest percentages do not automatically track contributions.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “Do not equate these shares automatically”"
+      }
+    ],
+    "E04": [
+      {
+        "statement": 1,
+        "claim": "Partial occupancy describes limited use.",
+        "support": [
+          "KB-TEN-01"
+        ],
+        "reason": "Evidence: “full, partial or no occupancy”"
+      },
+      {
+        "statement": 2,
+        "claim": "The proposal can specify room access.",
+        "support": [
+          "KB-TEN-01"
+        ],
+        "reason": "Evidence: “shared or private rooms”"
+      },
+      {
+        "statement": 2,
+        "claim": "The proposal can specify access times.",
+        "support": [
+          "KB-TEN-01"
+        ],
+        "reason": "Evidence: “timing”"
+      },
+      {
+        "statement": 2,
+        "claim": "The label does not establish legal possession.",
+        "support": [
+          "KB-TEN-01"
+        ],
+        "reason": "Evidence: “exclusive possession”"
+      },
+      {
+        "statement": 2,
+        "claim": "The label does not decide eviction rights.",
+        "support": [
+          "KB-TEN-01"
+        ],
+        "reason": "Evidence: “eviction”"
+      }
+    ],
+    "E05": [
+      {
+        "statement": 1,
+        "claim": "Carrying costs include property tax.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “property tax”"
+      },
+      {
+        "statement": 1,
+        "claim": "They include applicable HOA fees.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “applicable HOA fees”"
+      },
+      {
+        "statement": 1,
+        "claim": "They include property insurance.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “homeowner property insurance”"
+      },
+      {
+        "statement": 2,
+        "claim": "Carrying costs are ownership expenses.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “ownership-related expenses”"
+      },
+      {
+        "statement": 2,
+        "claim": "Maintenance and repairs are separate.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “distinguishes these expenses from repairs”"
+      },
+      {
+        "statement": 2,
+        "claim": "Usage is separate.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “utilities have separate allocation terms”"
+      },
+      {
+        "statement": 2,
+        "claim": "Some costs may be escrowed.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “some may be included in an escrowed mortgage payment”"
+      }
+    ],
+    "E06": [
+      {
+        "statement": 1,
+        "claim": "Recurring landscaping counts as maintenance.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “landscaping and servicing equipment are maintenance even if a service recurs”"
+      },
+      {
+        "statement": 1,
+        "claim": "Maintenance includes preserving usability.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “keeping the property in usable condition”"
+      },
+      {
+        "statement": 1,
+        "claim": "Maintenance includes repairs.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “repairing it”"
+      }
+    ],
+    "E07": [
+      {
+        "statement": 1,
+        "claim": "Joint approval means both participants agree to the covered changes.",
+        "support": [
+          "KB-TEN-04"
+        ],
+        "reason": "Evidence: “joint approval”"
+      },
+      {
+        "statement": 2,
+        "claim": "Improvement approval is a governance choice.",
+        "support": [
+          "KB-TEN-04"
+        ],
+        "reason": "Evidence: “governance term”"
+      },
+      {
+        "statement": 2,
+        "claim": "Major improvements are distinguished from routine repairs.",
+        "support": [
+          "KB-TEN-04"
+        ],
+        "reason": "Evidence: “distinct from routine repair”"
+      },
+      {
+        "statement": 2,
+        "claim": "Approval is distinct from cost allocation.",
+        "support": [
+          "KB-TEN-04"
+        ],
+        "reason": "Evidence: “does not automatically imply a cost allocation”"
+      }
+    ],
+    "E08": [
+      {
+        "statement": 1,
+        "claim": "Electricity is a usage cost.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “electricity”"
+      },
+      {
+        "statement": 1,
+        "claim": "Internet is a usage cost.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “shared internet”"
+      },
+      {
+        "statement": 1,
+        "claim": "Usage costs arise from consuming services.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “consuming services”"
+      },
+      {
+        "statement": 2,
+        "claim": "Property taxes are separate from usage.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “property tax”"
+      },
+      {
+        "statement": 2,
+        "claim": "Insurance is separate from usage.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “property insurance”"
+      },
+      {
+        "statement": 2,
+        "claim": "Maintenance has a separate allocation.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “Maintenance and utilities have separate allocation terms”"
+      },
+      {
+        "statement": 3,
+        "claim": "Identify the covered services.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “Specify the included services”"
+      },
+      {
+        "statement": 3,
+        "claim": "Identify the billing period.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “the period”"
+      },
+      {
+        "statement": 3,
+        "claim": "Specify the agreed allocation percentage.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “an agreed percentage split”"
+      }
+    ],
+    "E09": [
+      {
+        "statement": 1,
+        "claim": "Conditional rights describe proposed restrictions on changes of owner.",
+        "support": [
+          "KB-DIS-01"
+        ],
+        "reason": "Evidence: “proposed conditions”"
+      },
+      {
+        "statement": 1,
+        "claim": "Unrestricted describes a proposed transfer without conditions.",
+        "support": [
+          "KB-DIS-01"
+        ],
+        "reason": "Evidence: “unrestricted and conditional labels”"
+      },
+      {
+        "statement": 2,
+        "claim": "Advance discussion is a possible condition.",
+        "support": [
+          "KB-DIS-01"
+        ],
+        "reason": "Evidence: “advance discussion”"
+      },
+      {
+        "statement": 2,
+        "claim": "Consent is a possible condition.",
+        "support": [
+          "KB-DIS-01"
+        ],
+        "reason": "Evidence: “consent”"
+      },
+      {
+        "statement": 2,
+        "claim": "Proposals do not create enforceable transfer permission.",
+        "support": [
+          "KB-DIS-01"
+        ],
+        "reason": "Evidence: “not an enforceable permission”"
+      },
+      {
+        "statement": 2,
+        "claim": "Proposals do not impose legal restrictions.",
+        "support": [
+          "KB-DIS-01"
+        ],
+        "reason": "Evidence: “No transfer instrument or operative restriction”"
+      }
+    ],
+    "E10": [
+      {
+        "statement": 1,
+        "claim": "Joint sale is an option.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “joint sale”"
+      },
+      {
+        "statement": 1,
+        "claim": "Exploring a buyout is an option.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “explore buyout”"
+      },
+      {
+        "statement": 1,
+        "claim": "Undecided is an option.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “undecided”"
+      },
+      {
+        "statement": 2,
+        "claim": "Exit planning considers valuation timing.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “valuation timing”"
+      },
+      {
+        "statement": 2,
+        "claim": "Exit planning considers debt.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “debt”"
+      },
+      {
+        "statement": 2,
+        "claim": "Exit planning considers transaction costs.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “transaction costs”"
+      },
+      {
+        "statement": 2,
+        "claim": "Exit planning considers transfer conditions.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “transfer conditions”"
+      },
+      {
+        "statement": 2,
+        "claim": "Exit planning considers proceeds allocation.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “allocation of positive net proceeds”"
+      },
+      {
+        "statement": 3,
+        "claim": "The MVP computes a sale price.",
+        "support": [],
+        "reason": "The sale price is supplied as an input. Modeling an illustrative sale is different from calculating its price."
+      },
+      {
+        "statement": 3,
+        "claim": "The MVP does not compute a buyout price.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “not a buyout price”"
+      },
+      {
+        "statement": 3,
+        "claim": "The MVP initiates no transaction.",
+        "support": [
+          "KB-DIS-02"
+        ],
+        "reason": "Evidence: “No transaction is initiated”"
+      }
+    ],
+    "E11": [
+      {
+        "statement": 1,
+        "claim": "Estimated selling costs are deducted from the sale price.",
+        "support": [
+          "KB-DIS-03"
+        ],
+        "reason": "Evidence: “less estimated selling costs”"
+      },
+      {
+        "statement": 1,
+        "claim": "The payoff is deducted from the sale price.",
+        "support": [
+          "KB-DIS-03"
+        ],
+        "reason": "Evidence: “mortgage payoff input”"
+      }
+    ],
+    "E12": [
+      {
+        "statement": 1,
+        "claim": "Carrying costs are ownership expenses.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “ownership-related expenses”"
+      },
+      {
+        "statement": 1,
+        "claim": "Carrying costs include property tax.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “property tax”"
+      },
+      {
+        "statement": 1,
+        "claim": "Carrying costs include HOA fees.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “HOA fees”"
+      },
+      {
+        "statement": 1,
+        "claim": "Carrying costs include property insurance.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “property insurance”"
+      },
+      {
+        "statement": 1,
+        "claim": "Carrying costs are distinct from maintenance and utilities.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “Maintenance and utilities have separate allocation terms”"
+      },
+      {
+        "statement": 2,
+        "claim": "Maintenance covers upkeep and repairs.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “keeping the property in usable condition or repairing it”"
+      },
+      {
+        "statement": 2,
+        "claim": "Maintenance includes plumbing repairs.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “plumbing repairs”"
+      },
+      {
+        "statement": 2,
+        "claim": "Maintenance includes landscaping.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “landscaping”"
+      },
+      {
+        "statement": 2,
+        "claim": "Maintenance includes equipment servicing.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “servicing equipment”"
+      },
+      {
+        "statement": 2,
+        "claim": "Recurring services can be maintenance.",
+        "support": [
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “even if a service recurs”"
+      },
+      {
+        "statement": 3,
+        "claim": "Usage arises from consuming services.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “consuming services”"
+      },
+      {
+        "statement": 3,
+        "claim": "Usage includes electricity.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “electricity”"
+      },
+      {
+        "statement": 3,
+        "claim": "Usage includes water.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “water”"
+      },
+      {
+        "statement": 3,
+        "claim": "Usage includes gas.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “gas”"
+      },
+      {
+        "statement": 3,
+        "claim": "Usage includes shared internet.",
+        "support": [
+          "KB-TEN-05"
+        ],
+        "reason": "Evidence: “shared internet”"
+      },
+      {
+        "statement": 3,
+        "claim": "Usage is separate from ownership and maintenance expenses.",
+        "support": [
+          "KB-TEN-02"
+        ],
+        "reason": "Evidence: “Maintenance and utilities have separate allocation terms”"
+      }
+    ],
+    "E13": [
+      {
+        "statement": 1,
+        "claim": "Financing and maintenance have independent allocations.",
+        "support": [
+          "KB-ACQ-02",
+          "KB-TEN-03"
+        ],
+        "reason": "Evidence: “internal allocation” + “each party”"
+      },
+      {
+        "statement": 2,
+        "claim": "Ownership share is distinct from financing responsibility.",
+        "support": [
+          "KB-ACQ-02",
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “separate concepts” + “cost obligations”"
+      },
+      {
+        "statement": 2,
+        "claim": "Ownership share is distinct from maintenance obligations.",
+        "support": [
+          "KB-TEN-03",
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “each party” + “cost obligations”"
+      },
+      {
+        "statement": 2,
+        "claim": "Allocations are recorded independently.",
+        "support": [
+          "KB-ACQ-03"
+        ],
+        "reason": "Evidence: “Record other allocations in their own terms”"
+      }
+    ],
+    "E17": [
+      {
+        "statement": 1,
+        "claim": "The draft is fictional.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “Fictional example”"
+      },
+      {
+        "statement": 1,
+        "claim": "It is non-binding.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “not a binding agreement”"
+      },
+      {
+        "statement": 1,
+        "claim": "It is not individualized advice.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “individualized advice”"
+      },
+      {
+        "statement": 2,
+        "claim": "The draft does not establish enforceability.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “enforceability”"
+      },
+      {
+        "statement": 2,
+        "claim": "The draft does not establish lending approval.",
+        "support": [
+          "KB-ACQ-02"
+        ],
+        "reason": "Evidence: “No lending approval”"
+      },
+      {
+        "statement": 2,
+        "claim": "The draft establishes no legal rights in any state.",
+        "support": [],
+        "reason": "The supplied limitations address particular rights and do not establish a universal state-by-state conclusion."
+      },
+      {
+        "statement": 2,
+        "claim": "Actual enforceability depends on obtaining qualified legal review.",
+        "support": [],
+        "reason": "The transfer card recommends qualified review. It does not say review determines enforceability."
+      },
+      {
+        "statement": 2,
+        "claim": "Applicable state law determines enforceability.",
+        "support": [],
+        "reason": "The evidence mentions governing law but does not establish this legal test."
+      }
+    ]
+  }
+}

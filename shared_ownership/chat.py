@@ -104,7 +104,7 @@ def evidence(text, question):
     return re.sub(r"(?ms)^## Illustrative example\n.*?(?=^## Limitations)", "", text)
 
 
-def ask(question, previous=""):
+def ask(question, previous="", *, trace=None):
     question = question.strip()
     if not question or len(question) > 1000:
         raise ValueError("Enter a question of up to 1,000 characters.")
@@ -123,6 +123,8 @@ def ask(question, previous=""):
         return validate(None, cards)
     payload = {"question": question, "previous": previous,
                "cards": {key: evidence(doc.page_content, question) for key, doc in cards.items()}}
+    if trace is not None:
+        trace.update(payload["cards"])
     if any(len(doc.page_content) > 4000 for doc in cards.values()):
         raise ValueError("A reference card exceeds the chat context limit. Review the corpus.")
     _, model = provider.settings()

@@ -85,3 +85,175 @@ Run `uv run --locked pytest -q` for offline tests. The optional command
 `uv run --locked python -m tests.live_chat_check` uses OpenRouter credits.
 It exercises the Streamlit page with development questions and checks a
 simulated malicious card in memory. It leaves the corpus and index unchanged.
+
+## Milestone 4 · Drafts and comparison
+
+Run `uv run --locked streamlit run app.py` and use the sidebar. Draft editing,
+lookup and comparison work offline. Free-form interpretation uses OpenRouter
+when enabled. Discover & Learn, **Explain this term**
+and **Ask reference cards** require the index and OpenRouter. The explanation
+button uses the catalog term name and reference evidence. Reference mode also
+sends your typed question. Use fictional data only. Local files may sync if the project is in
+a synced folder.
+
+1. In **Structure & Create**, enter a draft name such as Cedar and two
+   aliases. Click **Apply draft details**. Choose Acquisition and ACQ-03.
+   Try 65 and 40. Confirmation should fail. Change the second share to 35.
+2. Choose **Keep proposal** to stage an unconfirmed pair, then **Confirm
+   term** to make it a confirmed draft value. Use the same controls for
+   changes. Unsubmitted form edits are discarded when switching fields.
+   Skip a term by leaving it unanswered. Clear a previous answer or mark
+   it not applicable if needed.
+3. Under **Assumptions**, enter purchase price, assumed sale price and payoff
+   in chat or the form. Confirm each amount. See the Milestone 4.3 example below.
+4. Check the draft review, then click **Save revision**. This writes a
+   snapshot even if some terms are unfinished. Proposals remain unconfirmed.
+   In **Review & Analyze**, ask “What is our equity split?” or select a
+   field. Confirm the answer shows Cedar, revision 1, ACQ-03 and 65/35.
+   **Explain this term** applies to the selected field.
+5. Use **Open for editing**, confirm a different split, and save revision 2.
+   Select revision 1 again to check the original values. Edit the latest
+   revision to continue the same draft or use **Clone as new draft** to
+   branch from any revision. Save the clone under a different name.
+6. Restart Streamlit and select **Compare**. Choose one revision from each
+   draft. The table aligns A/B by role and shows units, notes and statuses.
+   A difference in a confirmed note counts as a difference. Unconfirmed
+   values remain unresolved. No alternatives are ranked.
+
+Snapshots are plain JSON in the Git-ignored `runtime/sheets/` directory,
+named with opaque IDs and revision numbers. The snapshot writer uses hard
+links for atomic creation without overwrites, so the local filesystem must
+support hard links. Save before closing the session or replacing a working
+copy. No migration, account access control or encryption is included.
+
+## Milestone 4.1 · Walk through a draft with the guide
+
+In **Structure & Create**, the left panel asks about the field selected on
+the right. You can use either chat or the form for all 11 terms and the
+three scenario inputs. The guide sees applied
+values only. Submit form changes before navigating away.
+
+| Active term | Example chat message |
+|---|---|
+| Capital contribution | A will contribute 100K, and B will contribute 200K. |
+| Financing responsibility | A will pay for all expenses |
+| Financing responsibility or another percentage split | 60/40 |
+| Occupancy | A: full, B: partial |
+| Improvement approval | joint approval |
+| Transfer rights | A: unrestricted, B: conditional |
+| Exit mechanism | explore buyout |
+
+For financing, carrying costs, maintenance or usage, “A will pay for all
+expenses” previews A at 100% and B at 0% for the selected category only.
+“B pays everything” reverses the split. Confirm each category separately.
+
+1. With **Ask reference cards** off, type a full example or enter “A $120,000”.
+   The guide asks for B’s missing contribution. Reply “$30,000”. It also accepts
+   split percentages and per-owner choices one owner at a time. It never fills
+   in the other owner's share. Confirmed percentages must add up to 100.
+2. Chat proposals fill the form immediately. Capital contributions accept K
+   or k for thousands, so 100K appears as 100,000. To accept manual edits to
+   the preview, use **Confirm term** in the form. To continue in chat, add
+   “Note: Excludes closing costs” or “Condition: Discuss
+   with B first” when relevant, or type “skip” to skip the optional note.
+   Type **confirm** or click **Confirm and continue** to accept the preview
+   and automatically open the next unanswered field, including across lifecycle
+   stages. Confirming directly also skips a blank note. Alternatively, choose
+   **Keep chat proposal unconfirmed** to keep a proposal, or discard it.
+   With no preview, “next” can skip an unanswered field. The guide skips
+   proposals and completed fields when looking for the next unanswered one.
+3. Ask “What's missing?” to find unanswered fields and pending proposals.
+   Select **Save revision** to persist the working copy. Chat history and
+   unapplied previews are session-only.
+4. In **Review & Analyze**, select the saved revision and ask “What is our
+   equity split?” In **Compare**, select two drafts and ask “What's different?”
+   or “Compare equity”. Local answers come from the selected records. The
+   assistant keeps separate conversations for each working copy, revision and
+   comparison pair. **Clear chat** clears the current conversation.
+
+**Explain this term** requests a cited explanation using the selected catalog
+topic. For a custom educational question, check **Ask reference cards**. This
+mode sends the typed question and active field label to OpenRouter with
+reference evidence. Turn it off before entering proposed values or requesting
+local facts. No entire sheet is automatically sent to the model.
+
+## Milestone 4.2 · Free-form interpretation
+
+**Interpret free-form replies with AI** is enabled by default in Structure &
+Create for the 11 terms and three scenario inputs. The guide handles familiar formats and commands
+locally. For other wording it sends the typed reply, active catalog definition
+and that term's current or previewed value to OpenRouter. This can use credits.
+Keep names and sensitive information out of replies. The extraction request
+does not attach aliases, stored notes, other terms or the full conversation.
+Turn off AI interpretation and leave **Ask reference cards** unchecked for
+local entry. The separate explanation button still uses OpenRouter.
+
+1. In Acquisition, choose Capital contribution. Type “A is putting in a
+   hundred grand.” Check A shows 100,000 and the guide asks for B.
+2. Reply “B can contribute another thirty thousand dollars.” Check B shows
+   30,000 and type “confirm” to advance.
+3. Say “A will shoulder the whole mortgage, B won't owe anything.” Check
+   the 100/0 preview. Try “On second thought, let's split that down the
+   middle.” Check for 50/50 before confirming.
+
+The guide labels local and AI previews. Python checks the response schema,
+active term, allowed choices and numeric constraints. The model may still
+misinterpret a valid choice. Review values before confirming. If the model
+asks for clarification or a request fails, use explicit amounts or the form.
+Only **Save revision** writes a snapshot. Direct numeric entry works offline.
+
+Run `uv run --locked python -m tests.live_extraction_check` for 13 opt-in
+provider checks using fictional examples. These checks are separate from
+the final RAG evaluation.
+
+## Milestone 4.3 · Three classroom assumptions
+
+Confirm capital contributions of 100K for A and 200K for B. Choose Assumptions
+and type each amount in the guide, followed by “confirm”.
+
+| Input | Example | Expected result |
+|---|---|---|
+| Purchase price | 600K | Initial loan of $300,000 after subtracting both contributions |
+| Assumed sale price | $700,000 | $14,000 selling cost and five simulated expense categories |
+| Assumed payoff | 200000 | Separate payoff input for a hypothetical sale |
+
+The loan stays unset if contributions are unconfirmed or exceed the purchase
+price. A zero loan sets the demo financing payment to zero. The other costs
+are synthetic assignment examples, including financing, with no mortgage model.
+Each category uses 0.01% to 1% of the assumed sale price. Acquisition costs
+are one-time. Financing, carrying, maintenance and usage are annual examples
+stored as monthly amounts. Selling cost is fixed at 2%. The 10% cap counts
+one year plus the one-time costs, excluding principal and payoff. These five
+rates and selling cost can add up to 7% before cent rounding.
+
+Rates persist across revisions, price changes and cloning. Reconfirming a
+sale price on an older working copy replaces prior costs with the classroom
+scenario. Earlier saved snapshots remain unchanged.
+
+## Milestone 4.4 · Evaluation
+
+The [baseline report](docs/EVALUATION_M4.4.md) records **94/100 supported
+claims** after AI-assisted review. The separate abstention target was missed
+at 3/4. This is a small synthetic test with no independent human rating.
+
+Start `uv run --locked streamlit run app.py` and select **Evaluation**.
+Choose run `20261218T064805988527Z`. Filter flagged questions, inspect E17
+and expand its retrieved passages. Toggle the original judge groupings to
+see why a 30/30 grouped score needed a finer review. The dashboard and the
+following report command use saved files and spend no API credits.
+
+```sh
+uv run --locked python -m shared_ownership.evaluate --report 20261218T064805988527Z
+```
+
+To run the 18 questions again, first build the index and configure OpenRouter.
+Then run `uv run --locked python -m shared_ownership.evaluate`. This sends
+synthetic prompts and educational evidence to OpenRouter for generation and
+judging. Each run creates a separate JSON file under `evals/runs/`. For a
+finished run with failed reviews, use `--retry-reviews RUN_ID` with its file
+stem. Judge retries reuse the original answers. Raw model groupings require
+review for atomicity. The checked baseline has a separate file with the
+same name under `evals/reviews/`. A new run never inherits that review.
+
+The latest cumulative [implementation prompt](docs/IMPLEMENTATION_SPEC_M4.4.md)
+records the milestone and the procedure for future specification snapshots.

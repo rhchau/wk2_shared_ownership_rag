@@ -4,14 +4,16 @@ from urllib.parse import urlsplit
 
 import streamlit as st
 
-from shared_ownership import chat
+from shared_ownership import chat, workspace
 
-st.set_page_config(page_title="Shared Ownership • Discover & Learn", page_icon="🏡")
+st.set_page_config(page_title="Shared Ownership", page_icon="🏡", layout="wide")
+if "next_page" in st.session_state:
+    st.session_state.page = st.session_state.pop("next_page")
+page = st.sidebar.radio("Workspace", ["Discover & Learn", "Structure & Create",
+                                      "Review & Analyze", "Compare", "Evaluation"], key="page")
+st.sidebar.caption("Fictional examples only · Non-binding educational drafts. "
+                   "Saved records stay on this device. Explanations use OpenRouter.")
 st.caption("SHARED OWNERSHIP   /   EDUCATIONAL WORKSPACE")
-st.title("Discover & Learn")
-st.write("Explore how two people might share a primary residence.")
-st.caption("Use fictional details only. Questions go to OpenRouter. This class model "
-           "is non-binding and does not provide legal or financial advice.")
 
 if "turns" not in st.session_state:
     st.session_state.turns = []
@@ -31,6 +33,20 @@ def show_reply(reply):
                     label = source.path.strip("/").split("/")[-1].replace("-", " ").replace("_", " ")
                     st.page_link(url, label=f"{source.hostname} · {label}")
 
+
+if page == "Evaluation":
+    from shared_ownership import dashboard
+    dashboard.render()
+    st.stop()
+
+if page != "Discover & Learn":
+    workspace.render(page, show_reply)
+    st.stop()
+
+st.title("Discover & Learn")
+st.write("Explore how two people might share a primary residence.")
+st.caption("Use fictional details only. Questions go to OpenRouter. This class model "
+           "is non-binding and does not provide legal or financial advice.")
 
 if st.button("Clear conversation"):
     turns.clear()

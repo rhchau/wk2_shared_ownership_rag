@@ -1,0 +1,121 @@
+[
+  {
+    "id": "ACQ-01",
+    "name": "Capital contribution",
+    "lifecycle": "Acquisition",
+    "category": "Financial obligation",
+    "type": "usd_pair",
+    "validation": "Nonnegative USD per owner",
+    "kb_id": "KB-ACQ-01"
+  },
+  {
+    "id": "ACQ-02",
+    "name": "Financing responsibility",
+    "lifecycle": "Acquisition",
+    "category": "Financial obligation",
+    "type": "percent_pair",
+    "validation": "Each 0–100%, total 100%",
+    "kb_id": "KB-ACQ-02"
+  },
+  {
+    "id": "ACQ-03",
+    "name": "Equity interest",
+    "lifecycle": "Acquisition",
+    "category": "Economic entitlement",
+    "type": "percent_pair",
+    "validation": "Each 0–100%, total 100%",
+    "kb_id": "KB-ACQ-03"
+  },
+  {
+    "id": "TEN-01",
+    "name": "Occupancy rights",
+    "lifecycle": "Tenure",
+    "category": "Right to use",
+    "type": "enum_pair",
+    "validation": "allowed choices only",
+    "allowed": [
+      "full",
+      "partial",
+      "none"
+    ],
+    "kb_id": "KB-TEN-01"
+  },
+  {
+    "id": "TEN-02",
+    "name": "Property carrying cost allocation",
+    "lifecycle": "Tenure",
+    "category": "Financial obligation",
+    "type": "percent_pair",
+    "validation": "Each 0–100%, total 100%",
+    "kb_id": "KB-TEN-02"
+  },
+  {
+    "id": "TEN-03",
+    "name": "Maintenance cost allocation",
+    "lifecycle": "Tenure",
+    "category": "Stewardship/financial obligation",
+    "type": "percent_pair",
+    "validation": "Each 0–100%, total 100%",
+    "kb_id": "KB-TEN-03"
+  },
+  {
+    "id": "TEN-04",
+    "name": "Improvement approval rights",
+    "lifecycle": "Tenure",
+    "category": "Governance right",
+    "type": "enum",
+    "validation": "allowed choices only",
+    "allowed": [
+      "individual A",
+      "individual B",
+      "joint approval",
+      "undecided"
+    ],
+    "kb_id": "KB-TEN-04"
+  },
+  {
+    "id": "TEN-05",
+    "name": "Usage cost allocation",
+    "lifecycle": "Tenure",
+    "category": "Financial obligation",
+    "type": "percent_pair",
+    "validation": "Each 0–100%, total 100%",
+    "kb_id": "KB-TEN-05"
+  },
+  {
+    "id": "DIS-01",
+    "name": "Transfer rights",
+    "lifecycle": "Disposition",
+    "category": "Right to transfer",
+    "type": "enum_pair",
+    "validation": "allowed choices only",
+    "allowed": [
+      "unrestricted",
+      "conditional"
+    ],
+    "kb_id": "KB-DIS-01"
+  },
+  {
+    "id": "DIS-02",
+    "name": "Exit mechanism",
+    "lifecycle": "Disposition",
+    "category": "Right to transfer",
+    "type": "enum",
+    "validation": "allowed choices only",
+    "allowed": [
+      "joint sale",
+      "explore buyout",
+      "undecided"
+    ],
+    "kb_id": "KB-DIS-02"
+  },
+  {
+    "id": "DIS-03",
+    "name": "Net proceeds allocation",
+    "lifecycle": "Disposition",
+    "category": "Economic entitlement",
+    "type": "percent_pair",
+    "validation": "Each 0–100%, total 100%",
+    "kb_id": "KB-DIS-03"
+  }
+]
